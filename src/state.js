@@ -1,7 +1,7 @@
 // All the mockup's data in one object, kept per browser tab and per demo user.
-import { GENDER, USER, OTHER_BUSINESS, HOLD_TEXT, startAnswers, FIRST_TEXT } from './data.js';
+import { GENDER, USER, OTHER_BUSINESS, HOLD_TEXT, startAnswers, FIRST_TEXT, DEMO, HOURS, SEED_LEADS, NEW_LEADS, AIDOWN_SAY } from './data.js';
 
-const STORE = `flowbiz-wa-state-v2-${GENDER}`;
+const STORE = `flowbiz-wa-state-v2-${GENDER}${DEMO ? `-${DEMO}` : ''}`;
 let seq = 100;
 export const nextId = () => `m${++seq}`;
 
@@ -13,7 +13,7 @@ const lead = (o) => ({
 });
 
 // Leads from before the bot sit in the same table (step 11, the landing page form).
-const seedLeads = () => [
+const seedLeads = () => SEED_LEADS ? SEED_LEADS().map(lead) : [
   lead({
     id: 'noa', name: 'נועה לוי', phone: '054-2223344', source: 'דף: טיפול בחרדה', status: 'מחכה לאישור', unread: 1, lastAt: 'אתמול 21:40',
     msgs: [
@@ -44,7 +44,7 @@ const seedLeads = () => [
 export function freshState() {
   return {
     config: {
-      hours: { days: ['sun', 'mon', 'tue', 'wed', 'thu'], from: '09:00', to: '17:00' },
+      hours: { ...HOURS, days: [...HOURS.days] },
       replyTime: 'today',
       tone: 'friendly',
       custom: {},
@@ -82,7 +82,7 @@ export function saveState(s) {
 }
 
 // New leads the "ליד חדש נכנס" button brings in, in order.
-const NAMES = [
+const NAMES = NEW_LEADS || [
   ['שירה אברהם', '050-3334455', 'דף: טיפול בחרדה'],
   ['Moshe', '052-9998877', 'קישור ישיר'],
   ['רונית שגב', '054-6667788', 'פלייר'],
@@ -116,7 +116,7 @@ export const CASES = [
     { id: 's1', who: 'lead', text: FIRST_TEXT, t: 'אתמול 16:20' },
     { id: 's2', who: 'bot', tag: 'opening', text: `היי דנה, כאן ${USER.business}, העסק של ${USER.fullName}. תודה שכתבת, ההודעה אצלי ואחזור אליך עוד היום.`, t: 'אתמול 16:20' },
   ] }) },
-  { id: 'aidown', icon: 'cloud-off', label: 'הכריש לא זמין', sub: 'תקלה ב-AI: יוצאת רק תשובת ההעברה, והשיחה מסומנת למשתמש', say: 'יש החזר מהביטוח?', aiDown: true, make: () => lead({ id: 'c-ai', name: 'עומר טל', phone: '050-8080808', status: 'בשיחה', msgs: [
+  { id: 'aidown', icon: 'cloud-off', label: 'הכריש לא זמין', sub: 'תקלה ב-AI: יוצאת רק תשובת ההעברה, והשיחה מסומנת למשתמש', say: AIDOWN_SAY, aiDown: true, make: () => lead({ id: 'c-ai', name: 'עומר טל', phone: '050-8080808', status: 'בשיחה', msgs: [
     { id: 'a1', who: 'lead', text: FIRST_TEXT, t: '09:58' },
     { id: 'a2', who: 'bot', tag: 'opening', text: `היי עומר, כאן ${USER.business}, העסק של ${USER.fullName}. תודה שכתבת, ההודעה אצלי ואחזור אליך עוד היום.`, t: '09:58' },
   ] }) },

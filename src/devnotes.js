@@ -1,6 +1,6 @@
 // Developer notes for task 4, plus a jump list of every screen (Shift+D).
 import { html, Icon, cx } from './lib.js';
-import { GENDER, setDemoGender } from './data.js';
+import { GENDER, setDemoGender, BUSINESS_NOTE } from './data.js';
 import { CASES } from './state.js';
 
 export const JUMPS = [
@@ -21,7 +21,7 @@ const NOTES = [
     title: 'מה יש כאן',
     items: [
       'הבוט: המענה האוטומטי של FlowBiz ללידים של המשתמש. עובד על מספר FlowBiz אחד לכל המשתמשים, ומוגדר בשלב 13.',
-      'העסק לדוגמה: קליניקה פרטית של מטפל רגשי, "מרחב שקט".',
+      BUSINESS_NOTE,
       'הכריש בוואטסאפ האישי של המשתמש הוא דבר נפרד, במוק-אפ משלו (shark.html). הוא לא קשור לשלב 13 ולא מדבר עם לידים.',
     ],
   },

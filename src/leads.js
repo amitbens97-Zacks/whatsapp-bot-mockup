@@ -5,7 +5,7 @@ import { html, useState, useEffect, useRef, Icon, cx } from './lib.js';
 import { Button, SharkAvatar } from './components.js';
 import { Tag, Sheet } from './ui.js';
 import { Phone, FlowBizAvatar } from './phone.js';
-import { TEMPLATES, FIRST_TEXT } from './data.js';
+import { TEMPLATES, FIRST_TEXT, LEAD_TRIES } from './data.js';
 
 const STATUS_TONE = { 'מחכה לאישור': 'blue', 'מחכה לך': 'blue', חדש: 'muted', בשיחה: 'muted', נסגר: 'live', הוסר: 'fix' };
 
@@ -202,8 +202,8 @@ const toPhone = (lead) =>
 const TRIES = [
   { text: FIRST_TEXT, label: 'הודעה ראשונה מהקישור', tag: 'לבד' },
   { text: 'מה שעות הפעילות?', label: 'מה שעות הפעילות?', tag: 'לבד' },
-  { text: 'אם ארצה לבטל, מה קורה?', label: 'אם ארצה לבטל, מה קורה?', tag: 'לבד' },
-  { text: 'זה מתאים גם לבן שלי, בן 16?', label: 'זה מתאים גם לבן שלי, בן 16?', tag: 'לאישור' },
+  { text: LEAD_TRIES.cancel, label: LEAD_TRIES.cancel, tag: 'לבד' },
+  { text: LEAD_TRIES.other, label: LEAD_TRIES.other, tag: 'לאישור' },
   { text: 'יש הנחה?', label: 'יש הנחה?', tag: 'לאישור' },
 ];
 

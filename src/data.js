@@ -7,6 +7,9 @@
 //   the shark's answers                      -> the same shark as inside the system
 // The mockup's "today" is fixed so every date on the page stays the same.
 
+// ?demo=football swaps this file for data-football.js (see index.html and shark.html).
+export const DEMO = null;
+
 export const PARTNER = { name: 'הכריש', role: 'השותף העסקי' };
 
 export const STEP = { n: 13, name: 'שירות לקוחות אוטומטי', chapterNo: 5, chapter: 'מגדילים מכירות', icon: 'message-circle' };
@@ -52,6 +55,11 @@ export const USER = {
   code: 'MS482',
   phone: '052-4567890',
 };
+
+// Who the demo business is, for the developer notes.
+export const BUSINESS_NOTE = 'העסק לדוגמה: קליניקה פרטית של מטפל רגשי, "מרחב שקט".';
+// The hours the step starts with (from "אני והעסק", step 2).
+export const HOURS = { days: ['sun', 'mon', 'tue', 'wed', 'thu'], from: '09:00', to: '17:00' };
 
 export const ROOT_DOMAIN = 'flowbiz.co.il';
 export const SHORT_LINK = `${USER.slug}.${ROOT_DOMAIN}/wa`;
@@ -152,6 +160,23 @@ export const startAnswers = () => [
   },
   { id: 'hold', q: 'שאלה בלי תשובה מוגדרת', auto: 'hold', on: true, fromStep: 'ברירת מחדל', a: HOLD_TEXT },
 ];
+
+// The opening illustration of the step: who writes, and the line under the phone.
+export const STEP_WORDING = {
+  previewName: 'נועה',
+  busy: g('גם כשאתה באמצע טיפול', 'גם כשאת באמצע טיפול'),
+  askCancel: 'אם ארצה לבטל, מה קורה?',
+  cancelShort: 'אפשר לבטל או להזיז פגישה עד 24 שעות לפני מועדה, בלי תשלום.',
+};
+
+// The leads table and the shark's answers live in state.js and shark-brain.js; a demo user
+// can bring its own (see data-football.js).
+export const SEED_LEADS = null;
+export const NEW_LEADS = null;
+export const AIDOWN_SAY = 'יש החזר מהביטוח?';
+// What the lead can type in the mockup's lead phone and in the step's test.
+export const LEAD_TRIES = { cancel: 'אם ארצה לבטל, מה קורה?', other: 'זה מתאים גם לבן שלי, בן 16?' };
+export const BRAIN = null;
 
 // Answers the shark offers to add, from the objections in step 8.
 export const SUGGESTED = [

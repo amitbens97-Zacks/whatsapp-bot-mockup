@@ -5,7 +5,7 @@ import { html, useState, useRef, useEffect, Icon, PencilCheck, PencilLine, cx, c
 import { Button, Note, StepHeading, SharkAvatar } from './components.js';
 import { Chips, Field, inputCls, Tag } from './ui.js';
 import { Phone, QrBox, FlowBizAvatar } from './phone.js';
-import { USER, SHORT_LINK, FIRST_TEXT, LINK_PLACES, SOURCES, DAYS, REPLY_TIMES, TONES, PARTS, SUGGESTED, openingTexts, g } from './data.js';
+import { USER, SHORT_LINK, FIRST_TEXT, LINK_PLACES, SOURCES, DAYS, REPLY_TIMES, TONES, PARTS, SUGGESTED, openingTexts, g, STEP_WORDING, LEAD_TRIES } from './data.js';
 import { decide, draftFor, fillName, hoursText, openingOf, answerText, definedCount } from './engine.js';
 import { nextId, NOW } from './state.js';
 
@@ -21,7 +21,7 @@ export function Toggle({ on, onChange, label }) {
 }
 
 const FromTag = ({ children }) => html`<${Tag}>${children}<//>`;
-const previewName = 'נועה';
+const previewName = STEP_WORDING.previewName;
 
 // ---------- opening (first entry only) ----------
 
@@ -29,8 +29,8 @@ export function Opening({ config }) {
   const msgs = [
     { id: 1, side: 'out', text: FIRST_TEXT, time: '21:38' },
     { id: 2, side: 'in', text: fillName(openingOf(config, false), previewName, config), time: '21:38' },
-    { id: 3, side: 'out', text: 'אם ארצה לבטל, מה קורה?', time: '21:39' },
-    { id: 4, side: 'in', text: 'אפשר לבטל או להזיז פגישה עד 24 שעות לפני מועדה, בלי תשלום.', time: '21:39' },
+    { id: 3, side: 'out', text: STEP_WORDING.askCancel, time: '21:39' },
+    { id: 4, side: 'in', text: STEP_WORDING.cancelShort, time: '21:39' },
   ];
   return html`<div class="mx-auto grid max-w-[1120px] items-center gap-8 px-4 py-6 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8 md:py-8">
     <div>
@@ -44,7 +44,7 @@ export function Opening({ config }) {
     </div>
     <div class="relative flex justify-center pb-6">
       <${Phone} class="h-[420px] w-[280px] rotate-[1.2deg]" name="FlowBiz" sub="חשבון עסקי" avatar=${html`<${FlowBizAvatar} />`} msgs=${msgs} />
-      <span class="hand absolute bottom-0 left-2 rotate-[-4deg] whitespace-nowrap text-[26px]">${g('גם כשאתה באמצע טיפול', 'גם כשאת באמצע טיפול')}</span>
+      <span class="hand absolute bottom-0 left-2 rotate-[-4deg] whitespace-nowrap text-[26px]">${STEP_WORDING.busy}</span>
     </div>
   </div>`;
 }
@@ -275,7 +275,7 @@ export function AnswersScreen({ config, setCfg }) {
 const TEST_TRIES = [
   { id: 'first', text: FIRST_TEXT, label: 'הודעה ראשונה מהקישור' },
   { id: 'hours', text: 'מה שעות הפעילות?', label: 'שאלת שירות' },
-  { id: 'other', text: 'זה מתאים גם לבן שלי, בן 16?', label: 'שאלה בלי תשובה מוגדרת' },
+  { id: 'other', text: LEAD_TRIES.other, label: 'שאלה בלי תשובה מוגדרת' },
 ];
 
 export function TestScreen({ config, onPassed, phoneLayout }) {

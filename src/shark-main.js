@@ -10,13 +10,13 @@
 // Shift+D opens the developer notes.
 import { html, render, useState, useEffect, useRef, Icon, cx } from './lib.js';
 import { Logo, PartnerBubble, Button, Toast } from './components.js';
-import { USER, GENDER, g, setDemoGender } from './data.js';
+import { USER, GENDER, g, setDemoGender, DEMO } from './data.js';
 import { SharkCard, Paywall, SharkWelcome, SharkChat, SharkSettings } from './shark.js';
 import { EMBED, IS_PHONE, readView, saveView, writeHandoff, takeHandoff, applyPhoneViewport, ViewToggle, PhonePreview } from './viewswitch.js';
 
 const params = new URLSearchParams(location.search);
 const VIEWS = ['home', 'pay', 'chat', 'settings'];
-const STORE = `flowbiz-shark-state-v2-${GENDER}`;
+const STORE = `flowbiz-shark-state-v2-${GENDER}${DEMO ? `-${DEMO}` : ''}`;
 
 const fresh = () => ({ paid: false, connected: false, welcome: false, msgs: [] });
 // Where the mockup opens: the payment just went through, and the window is up.
@@ -144,6 +144,7 @@ function App({ view: shellView, onViewChange }) {
     q.set('view', view);
     if (EMBED) q.set('embed', '1');
     if (params.get('user')) q.set('user', params.get('user'));
+    if (DEMO) q.set('demo', DEMO);
     history.replaceState(null, '', `${location.pathname}?${q}`);
     setUnread(true);
   }, [view]);

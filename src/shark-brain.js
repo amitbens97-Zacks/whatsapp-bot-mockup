@@ -3,7 +3,7 @@
 // fakes it with topics: each message is scored against all topics and gets the closest answer,
 // a short "yes" continues what the shark just offered, and a reply to the shark's own question
 // gets an answer to that reply. Nothing gets the same generic line twice.
-import { USER, GENDER, g, SHARK_ASKS, SHARK_SUPPORT, SHARK_DISTRESS } from './data.js';
+import { USER, GENDER, g, SHARK_ASKS, SHARK_SUPPORT, SHARK_DISTRESS, BRAIN } from './data.js';
 
 const NAME = USER.firstName;
 const you = (m, f) => g(m, f);
@@ -250,6 +250,12 @@ const OFFERS = {
   bounds: { a: () => 'הנה: "כדי שאוכל להיות כאן בשבילך בפגישות, אני עונה להודעות בימים א׳ עד ה׳ בין 9 ל-17. בדברים דחופים בין הפגישות אפשר לכתוב, ואחזור כשאתפנה. ביטול או שינוי, עד 24 שעות לפני."' },
   reminder: { a: () => 'הנה: "היי {שם}, תזכורת לפגישה שלנו מחר ב-{שעה}. אם משהו השתנה, אפשר להזיז עד היום בערב. מחכה לך."' },
 };
+
+// A demo user brings its own answers: by topic id ({ a, keys, offer }) and by offer id.
+if (BRAIN) {
+  for (const t of TOPICS) if (BRAIN.topics[t.id]) Object.assign(t, BRAIN.topics[t.id]);
+  Object.assign(OFFERS, BRAIN.offers);
+}
 
 // What a reply to the shark's own open question gets.
 const OPENS = {

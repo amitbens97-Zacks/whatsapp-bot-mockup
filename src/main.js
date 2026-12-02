@@ -12,7 +12,7 @@
 import { html, render, useState, useEffect, useRef, Icon, cx } from './lib.js';
 import { Logo, PartnerBubble, Progress, TopBar, BottomBar, Status, PrimaryButton, Button, Toast } from './components.js';
 import { Sheet } from './ui.js';
-import { STEP, PARTS, STEP_SCREENS, USER, g } from './data.js';
+import { STEP, PARTS, STEP_SCREENS, USER, g, DEMO } from './data.js';
 import { loadState, saveState, freshState, newLead, nextId, NOW, CASES } from './state.js';
 import { decide, fillName, openingOf, answerFromDraft, definedCount, SWITCH_TEXT } from './engine.js';
 import { Opening, LinkScreen, HoursScreen, MessagesScreen, AnswersScreen, TestScreen, Done } from './step.js';
@@ -74,6 +74,7 @@ function App({ view: shellView, onViewChange }) {
     if (route.view === 'step') q.set('screen', route.screen);
     if (EMBED) q.set('embed', '1');
     if (params.get('user')) q.set('user', params.get('user'));
+    if (DEMO) q.set('demo', DEMO);
     history.replaceState(null, '', `${location.pathname}?${q}`);
     setUnread(true);
   }, [route.view, route.screen, route.tab]);
