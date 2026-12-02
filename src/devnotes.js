@@ -1,6 +1,6 @@
 // Developer notes for task 4, plus a jump list of every screen (Shift+D).
 import { html, Icon, cx } from './lib.js';
-import { GENDER, setDemoGender, BUSINESS_NOTE } from './data.js';
+import { GENDER, setDemoGender, BUSINESS_NOTE, DEMO, USER } from './data.js';
 import { CASES } from './state.js';
 
 export const JUMPS = [
@@ -84,7 +84,7 @@ export function DevPanel({ open, onClose, onJump, onCase, onReset, after14, setA
     <div class="thin-scroll flex-1 overflow-y-auto p-4 text-[14px] leading-relaxed text-slate-700">
       <section class="mb-4 rounded-xl border border-dashed border-brand-300 bg-brand-50/60 p-3">
         <h3 class="mb-2 font-bold text-brand-900">המשתמש לדוגמה</h3>
-        <div class="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="המשתמש לדוגמה">
+        ${DEMO ? html`<p class="rounded-lg border border-brand-600 bg-brand-100 px-3 py-1.5 text-brand-600"><b class="block text-[14px]">${USER.fullName}</b><small class="text-[12px]">${USER.business} · ${USER.kind}</small></p>` : html`<div class="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="המשתמש לדוגמה">
           ${[
             ['m', 'דניאל', 'פנייה בלשון זכר'],
             ['f', 'דניאלה', 'פנייה בלשון נקבה'],
@@ -98,7 +98,7 @@ export function DevPanel({ open, onClose, onJump, onCase, onReset, after14, setA
               class=${cx('rounded-lg border px-3 py-1.5 text-start cursor-pointer', GENDER === id ? 'border-brand-600 bg-brand-100 text-brand-600' : 'border-brand-200 bg-white text-brand-900')}
             ><b class="block text-[14px]">${name}</b><small class="text-[12px]">${sub}</small></button>`,
           )}
-        </div>
+        </div>`}
         <label class="mt-3 flex cursor-pointer items-center gap-2 font-semibold"><input type="checkbox" class="h-4 w-4 accent-brand-600" checked=${after14} onChange=${(e) => setAfter14(e.target.checked)} />שלב 14 נפתח: טבלת לידים מלאה</label>
         <label class="mt-1 flex cursor-pointer items-center gap-2 font-semibold"><input type="checkbox" class="h-4 w-4 accent-brand-600" checked=${!isOpen} onChange=${(e) => setIsOpen(!e.target.checked)} />עכשיו מחוץ לשעות הפעילות</label>
         <button type="button" class="mt-2 text-[13px] font-bold text-brand-600 underline underline-offset-2 cursor-pointer" onClick=${onReset}>לאפס את כל הנתונים</button>

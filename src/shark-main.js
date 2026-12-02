@@ -97,14 +97,14 @@ function DevPanel({ open, onClose, onJump, onReset }) {
     <div class="thin-scroll flex-1 overflow-y-auto p-4 text-[14px] leading-relaxed text-slate-700">
       <section class="mb-4 rounded-xl border border-dashed border-brand-300 bg-brand-50/60 p-3">
         <h3 class="mb-2 font-bold text-brand-900">המשתמש לדוגמה</h3>
-        <div class="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="המשתמש לדוגמה">
+        ${DEMO ? html`<p class="rounded-lg border border-brand-600 bg-brand-100 px-3 py-1.5 text-brand-600"><b class="block text-[14px]">${USER.fullName}</b><small class="text-[12px]">${USER.business} · ${USER.kind}</small></p>` : html`<div class="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="המשתמש לדוגמה">
           ${[
             ['m', 'דניאל', 'פנייה בלשון זכר'],
             ['f', 'דניאלה', 'פנייה בלשון נקבה'],
           ].map(
             ([id, name, sub]) => html`<button key=${id} type="button" role="radio" aria-checked=${GENDER === id} onClick=${() => GENDER !== id && setDemoGender(id)} class=${cx('rounded-lg border px-3 py-1.5 text-start cursor-pointer', GENDER === id ? 'border-brand-600 bg-brand-100 text-brand-600' : 'border-brand-200 bg-white text-brand-900')}><b class="block text-[14px]">${name}</b><small class="text-[12px]">${sub}</small></button>`,
           )}
-        </div>
+        </div>`}
         <button type="button" class="mt-2 text-[13px] font-bold text-brand-600 underline underline-offset-2 cursor-pointer" onClick=${onReset}>להתחיל מחדש, מהחלונית</button>
       </section>
       <section class="mb-5 rounded-xl border border-dashed border-brand-300 bg-brand-50/60 p-3">

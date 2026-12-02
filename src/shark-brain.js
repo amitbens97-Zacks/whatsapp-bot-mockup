@@ -287,7 +287,7 @@ export function sharkReply(text, ctx = {}) {
 
   // 2. One of the suggested questions, word for word.
   const asked = SHARK_ASKS.find((x) => x.q === text.trim());
-  if (asked) return { text: (GENDER === 'f' && asked.aF) || asked.a, offer: asked.from === 'טבלת הלידים' ? 'noa' : undefined };
+  if (asked) return { text: (GENDER === 'f' && asked.aF) || asked.a, offer: asked.offer || (asked.from === 'טבלת הלידים' ? 'noa' : undefined) };
 
   // 3. The user is answering the practice question: feedback on the answer.
   if (ctx.open === 'practice') return { text: OPENS.practice() };
